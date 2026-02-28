@@ -1,0 +1,48 @@
+# 🔐 SecureLogin - Sistema de Autenticação com Controle de Tentativas
+# Desenvolvido em Python para praticar lógica, controle de fluxo e validação de credenciais.
+import msvcrt
+
+def input_senha(mensagem="Digite sua senha: "):
+    print(mensagem, end="", flush=True)
+    senha = ""
+
+    while True:
+        tecla = msvcrt.getch()
+
+        #Enter
+        if tecla == b"\r":
+            print() # Pula a linha
+            break
+
+        # Backspace | Espaço
+        elif tecla == b"\x08":
+            if len(senha) > 0:
+                senha = senha[:-1]
+                print("\b \b", end="", flush=True)
+        # Caracter Normal
+        else:
+            senha += tecla.decode("utf-8")
+            print("*", end="", flush=True)
+    return senha                      
+
+def login():
+    usuario_correto = "Admin"
+    senha_correta = "Adimiro"
+
+    for tentativa in range(1, 4):
+        print(f"Tentativa {tentativa} de 3")
+
+        usuario = input("Digite seu nome: ")
+        senha = input_senha()
+
+        if usuario == usuario_correto and  senha == senha_correta:
+            print("Login correto!")
+            break
+        else:   
+             print("Login incorreto! Tente novamente.")
+
+    else:
+        print("Conta Bloqueada")
+
+
+login()
